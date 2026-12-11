@@ -83,6 +83,8 @@ void Fun4All_Year2_Calib(int nEvents = 100,
 
   // sEPD Reconstruction--Calib Info
   EpdReco *epdreco = new EpdReco();
+  // light-leak correction of the tile energies, applied only for runs with a SEPD_LEAKCORR payload
+  epdreco->set_leak_correction(true);
   se->registerSubsystem(epdreco);
 
   // ZDC Reconstruction--Calib Info
